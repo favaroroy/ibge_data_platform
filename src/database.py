@@ -18,18 +18,6 @@ env_carregado = load_dotenv(
     override=True
 )
 
-
-print("Arquivo .env:", CAMINHO_ENV)
-print("Arquivo existe:", CAMINHO_ENV.exists())
-print("dotenv carregado:", env_carregado)
-
-print("HOST:", os.getenv("DB_HOST"))
-print("PORT:", os.getenv("DB_PORT"))
-print("DATABASE:", os.getenv("DB_NAME"))
-print("USER:", os.getenv("DB_USER"))
-print("PASSWORD carregada:", bool(os.getenv("DB_PASSWORD")))
-
-
 def conectar_banco():
 
     variaveis_obrigatorias = [

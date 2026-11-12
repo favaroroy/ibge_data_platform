@@ -1,39 +1,70 @@
 from src.extract import buscar_estados
 from src.storage import salvar_json, salvar_json_processado
 from src.transform import transformar_estados
-from src.load import criar_tabela_estados, carregar_estados
+from src.extract import buscar_estados, buscar_municipios
+from src.transform import transformar_estados, transformar_municipios
+from src.load import (criar_tabela_estados,carregar_estados,criar_tabela_municipios,carregar_municipios)
 
 
 def main():
+    # =========================
+    # ESTADOS
+    # =========================
 
-    # EXTRAÇÃO
-    dados = buscar_estados()
+    estados = buscar_estados()
 
-    if dados is None:
+    if estados is None:
         print("Pipeline interrompido.")
         return
 
-    print(f"Estados recebidos: {len(dados)}")
+    print(f"Estados recebidos: {len(estados)}")
 
-    # RAW
     salvar_json(
-        dados,
+        estados,
         "estados.json"
     )
 
-    # TRANSFORMAÇÃO
-    df_estados = transformar_estados(dados)
+    df_estados = transformar_estados(estados)
 
-    # PROCESSED
     salvar_json_processado(
         df_estados,
         "estados_processados.json"
     )
 
-    # BANCO
     criar_tabela_estados()
 
     carregar_estados(df_estados)
+
+
+    # =========================
+    # MUNICÍPIOS
+    # =========================
+
+    municipios = buscar_municipios()
+
+    if municipios is None:
+        print("Falha ao buscar municípios.")
+        return
+
+    print(f"Municípios recebidos: {len(municipios)}")
+
+    salvar_json(
+        municipios,
+        "municipios.json"
+    )
+
+    df_municipios = transformar_municipios(municipios)
+
+    print(df_municipios.head())
+
+    salvar_json_processado(
+        df_municipios,
+        "municipios_processados.json"
+    )
+
+    criar_tabela_municipios()
+
+    carregar_municipios(df_municipios)
 
     print("Pipeline concluído com sucesso.")
 

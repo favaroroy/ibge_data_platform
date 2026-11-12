@@ -1,6 +1,5 @@
 from src.database import conectar_banco
 
-
 def criar_tabela_estados():
 
     conexao = conectar_banco()
@@ -23,6 +22,31 @@ def criar_tabela_estados():
 
     print("Tabela estados criada/verificada com sucesso.")
 
+def criar_tabela_municipios():
+
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS municipios (
+            id INTEGER PRIMARY KEY,
+            nome VARCHAR(150) NOT NULL,
+            estado_id INTEGER NOT NULL,
+
+            CONSTRAINT fk_municipios_estados
+                FOREIGN KEY (estado_id)
+                REFERENCES estados(id)
+        );
+        """
+    )
+
+    conexao.commit()
+
+    cursor.close()
+    conexao.close()
+
+    print("Tabela municipios criada/verificada com sucesso.")
 
 def carregar_estados(df):
 
@@ -52,9 +76,49 @@ def carregar_estados(df):
             )
         )
 
+    
+
     conexao.commit()
 
     cursor.close()
     conexao.close()
 
     print(f"{len(df)} estados carregados no PostgreSQL.")
+
+def carregar_municipios(df):
+
+    conexao = conectar_banco()
+    cursor = conexao.cursor()
+
+    dados = [
+        (
+            int(linha["id"]),
+            linha["nome"],
+            int(linha["estado_id"])
+        )
+        for _, linha in df.iterrows()
+    ]
+
+    cursor.executemany(
+        """
+        INSERT INTO municipios (
+            id,
+            nome,
+            estado_id
+        )
+        VALUES (%s, %s, %s)
+
+        ON CONFLICT (id)
+        DO UPDATE SET
+            nome = EXCLUDED.nome,
+            estado_id = EXCLUDED.estado_id;
+        """,
+        dados
+    )
+
+    conexao.commit()
+
+    cursor.close()
+    conexao.close()
+
+    print(f"{len(df)} municípios carregados no PostgreSQL.")
