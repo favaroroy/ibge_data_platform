@@ -1,5 +1,9 @@
 import json
+import logging
 from pathlib import Path
+
+
+logger = logging.getLogger(__name__)
 
 
 # Caminho da raiz do projeto
@@ -33,7 +37,7 @@ def salvar_json(dados, nome_arquivo):
             indent=4
         )
 
-    print(f"RAW salvo em: {caminho}")
+    logger.info(f"RAW salvo em: {caminho}")
 
 
 def salvar_json_processado(df, nome_arquivo):
@@ -57,4 +61,4 @@ def salvar_json_processado(df, nome_arquivo):
         indent=4
     )
 
-    print(f"PROCESSED salvo em: {caminho}")
+    logger.info(f"PROCESSED salvo em: {caminho}")

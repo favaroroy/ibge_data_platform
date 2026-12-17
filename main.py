@@ -1,10 +1,32 @@
+
 from src.extract import buscar_estados
+from src.extract import buscar_estados, buscar_municipios
 from src.storage import salvar_json, salvar_json_processado
 from src.transform import transformar_estados
-from src.extract import buscar_estados, buscar_municipios
 from src.transform import transformar_estados, transformar_municipios
 from src.load import (criar_tabela_estados,carregar_estados,criar_tabela_municipios,carregar_municipios)
 
+import logging
+from pathlib import Path
+
+RAIZ_PROJETO = Path(__file__).resolve().parent
+PASTA_LOGS = Path("logs")
+PASTA_LOGS.mkdir(exist_ok=True)
+CAMINHO_LOG = PASTA_LOGS / "pipeline.log"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler(CAMINHO_LOG,encoding="utf-8")
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+logger.info("Pipeline iniciada.")
 
 def main():
     # =========================
@@ -71,3 +93,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+logger.info("Pipeline concluída com sucesso.")

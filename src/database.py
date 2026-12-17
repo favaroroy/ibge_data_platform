@@ -1,8 +1,11 @@
 import os
+import logging
 from pathlib import Path
-
 import psycopg
 from dotenv import load_dotenv
+
+
+logger = logging.getLogger(__name__)
 
 
 # ibge_data_platform/
@@ -35,9 +38,9 @@ def conectar_banco():
     ]
 
     if faltando:
-        raise RuntimeError(
-            f"Variáveis ausentes no .env: {faltando}"
-        )
+        logger.error(f"Variáveis ausentes no .env: {faltando}")
+
+        raise RuntimeError(f"Variáveis ausentes no .env: {faltando}")
 
     conexao = psycopg.connect(
         host=os.getenv("DB_HOST"),
@@ -46,5 +49,7 @@ def conectar_banco():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD")
     )
+
+    logger.info("Conexão com PostgreSQL estabelecida com sucesso.")
 
     return conexao

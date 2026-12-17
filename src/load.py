@@ -1,4 +1,10 @@
+import logging
+
 from src.database import conectar_banco
+
+
+logger = logging.getLogger(__name__)
+
 
 def criar_tabela_estados():
 
@@ -20,7 +26,8 @@ def criar_tabela_estados():
     cursor.close()
     conexao.close()
 
-    print("Tabela estados criada/verificada com sucesso.")
+    logger.info("Tabela estados criada/verificada com sucesso.")
+
 
 def criar_tabela_municipios():
 
@@ -46,7 +53,8 @@ def criar_tabela_municipios():
     cursor.close()
     conexao.close()
 
-    print("Tabela municipios criada/verificada com sucesso.")
+    logger.info("Tabela municipios criada/verificada com sucesso.")
+
 
 def carregar_estados(df):
 
@@ -76,14 +84,13 @@ def carregar_estados(df):
             )
         )
 
-    
-
     conexao.commit()
 
     cursor.close()
     conexao.close()
 
-    print(f"{len(df)} estados carregados no PostgreSQL.")
+    logger.info(f"{len(df)} estados carregados no PostgreSQL.")
+
 
 def carregar_municipios(df):
 
@@ -121,4 +128,4 @@ def carregar_municipios(df):
     cursor.close()
     conexao.close()
 
-    print(f"{len(df)} municípios carregados no PostgreSQL.")
+    logger.info(f"{len(df)} municípios carregados no PostgreSQL.")

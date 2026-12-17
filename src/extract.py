@@ -1,9 +1,17 @@
+import logging
 import requests
 
+
+logger = logging.getLogger(__name__)
+
+
 def buscar_estados():
-    url ="https://servicodados.ibge.gov.br/api/v1/localidades/estados"
+
+    url = "https://servicodados.ibge.gov.br/api/v1/localidades/estados"
 
     try:
+        logger.info("Iniciando extração de estados.")
+
         response = requests.get(
             url,
             timeout=10
@@ -11,27 +19,32 @@ def buscar_estados():
 
         response.raise_for_status()
 
+        logger.info("Extração de estados concluída.")
+
         return response.json()
 
     except requests.exceptions.Timeout:
-        print("Erro: o IBGE demorou demais para responder.")
+        logger.error("O IBGE demorou demais para responder.")
 
     except requests.exceptions.ConnectionError:
-        print("Erro: não foi possível conectar ao IBGE.")
+        logger.error("Não foi possível conectar ao IBGE.")
 
     except requests.exceptions.HTTPError as erro:
-        print(f"Erro HTTP: {erro}")
+        logger.error(f"Erro HTTP: {erro}")
 
     except requests.exceptions.RequestException as erro:
-        print(f"Erro inesperado na requisição: {erro}")
+        logger.error(f"Erro inesperado na requisição: {erro}")
 
     return None
+
 
 def buscar_municipios():
 
     url = "https://servicodados.ibge.gov.br/api/v1/localidades/municipios"
 
     try:
+        logger.info("Iniciando extração de municípios.")
+
         response = requests.get(
             url,
             timeout=30
@@ -39,18 +52,20 @@ def buscar_municipios():
 
         response.raise_for_status()
 
+        logger.info("Extração de municípios concluída.")
+
         return response.json()
 
     except requests.exceptions.Timeout:
-        print("Erro: o IBGE demorou demais para responder.")
+        logger.error("O IBGE demorou demais para responder.")
 
     except requests.exceptions.ConnectionError:
-        print("Erro: não foi possível conectar ao IBGE.")
+        logger.error("Não foi possível conectar ao IBGE.")
 
     except requests.exceptions.HTTPError as erro:
-        print(f"Erro HTTP: {erro}")
+        logger.error(f"Erro HTTP: {erro}")
 
     except requests.exceptions.RequestException as erro:
-        print(f"Erro inesperado na requisição: {erro}")
+        logger.error(f"Erro inesperado na requisição: {erro}")
 
     return None

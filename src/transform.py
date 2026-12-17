@@ -1,4 +1,8 @@
+import logging
 import pandas as pd
+
+
+logger = logging.getLogger(__name__)
 
 
 def transformar_estados(dados):
@@ -12,6 +16,8 @@ def transformar_estados(dados):
             "nome"
         ]
     ]
+
+    logger.info(f"{len(df)} estados transformados com sucesso.")
 
     return df
 
@@ -46,5 +52,7 @@ def transformar_municipios(dados):
 
     df["id"] = df["id"].astype("Int64")
     df["estado_id"] = df["estado_id"].astype("Int64")
+
+    logger.info(f"{len(df)} municípios transformados com sucesso.")
 
     return df
